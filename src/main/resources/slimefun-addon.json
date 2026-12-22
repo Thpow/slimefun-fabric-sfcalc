@@ -1,0 +1,123 @@
+{
+ "id": "sfcalc",
+ "name": "SFCalc",
+ "description": "A calculator that totals raw materials needed to craft any Slimefun item. /sfcalc <id> [amount] recursively expands recipes with output-count ceiling, matching upstream's calculator algorithm.",
+ "items": {
+  "SFCALC_CALCULATOR": {
+   "base": "COMMAND_BLOCK",
+   "name": {
+    "text": "Slimefun Calculator",
+    "color": 16777045
+   },
+   "name_en": {
+    "text": "Slimefun Calculator",
+    "color": 16777045
+   },
+   "lore_en": [
+    {
+     "text": ""
+    },
+    {
+     "text": "Totals the raw materials needed",
+     "color": 11184810
+    },
+    {
+     "text": "to craft a Slimefun item.",
+     "color": 11184810
+    },
+    {
+     "text": ""
+    },
+    {
+     "parts": [
+      {
+       "text": "Command: ",
+       "color": 11184810
+      },
+      {
+       "text": "/sfcalc <item id>",
+       "color": 16777045
+      }
+     ]
+    },
+    {
+     "text": ""
+    },
+    {
+     "text": "(This port does not implement the command)",
+     "color": 5592405
+    }
+   ],
+   "class": "UnplaceableBlock"
+  }
+ },
+ "groups": {
+  "sfcalc": {
+   "key": "sfcalc",
+   "name": {
+    "text": "SFCalc",
+    "color": 16777045
+   },
+   "icon": {
+    "sf": "SFCALC_CALCULATOR"
+   }
+  }
+ },
+ "recipes": [
+  {
+   "type": "ENHANCED_CRAFTING_TABLE",
+   "group": "sfcalc",
+   "out": "SFCALC_CALCULATOR",
+   "outCount": 1,
+   "grid": [
+    {
+     "sf": "PLASTIC_SHEET",
+     "count": 1
+    },
+    {
+     "sf": "BASIC_CIRCUIT_BOARD",
+     "count": 1
+    },
+    {
+     "sf": "PLASTIC_SHEET",
+     "count": 1
+    },
+    {
+     "item": "GLASS_PANE",
+     "count": 1
+    },
+    {
+     "sf": "MULTIMETER",
+     "count": 1
+    },
+    {
+     "item": "GLASS_PANE",
+     "count": 1
+    },
+    {
+     "sf": "PLASTIC_SHEET",
+     "count": 1
+    },
+    {
+     "sf": "PLASTIC_SHEET",
+     "count": 1
+    },
+    {
+     "sf": "PLASTIC_SHEET",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "researches": [
+  {
+   "key": "sfcalc_calculator",
+   "id": 3520,
+   "name": "Slimefun Calculator",
+   "cost": 10,
+   "items": [
+    "SFCALC_CALCULATOR"
+   ]
+  }
+ ]
+}

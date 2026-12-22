@@ -1,0 +1,23 @@
+{
+ "schemaVersion": 1,
+ "id": "slimefun-sfcalc",
+ "version": "0.1.0+26.3",
+ "name": "Slimefun SFCalc (Fabric)",
+ "description": "A calculator that totals raw materials needed to craft any Slimefun item. Addon for slimefun-fabric core, MC 26.3.",
+ "authors": [
+  "Slimefun addon authors / port by Devin"
+ ],
+ "license": "GPL-3.0",
+ "environment": "*",
+ "entrypoints": {
+  "main": [
+   "com.slimefun.fabric.sfcalc.SfcalcAddon"
+  ]
+ },
+ "depends": {
+  "slimefun": "*",
+  "minecraft": "26.3",
+  "fabricloader": ">=0.20.1",
+  "fabric-api": "*"
+ }
+}

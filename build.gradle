@@ -1,0 +1,44 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = '0.1.0+26.3'
+group = 'com.slimefun.fabric'
+
+loom {
+	mods {
+		"slimefun-sfcalc" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+repositories {
+	maven { url = 'https://maven.fabricmc.net/' }
+	mavenCentral()
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// slimefun-fabric core — downloaded from the GitHub release by fetchCore
+	implementation files("${buildDir}/core/slimefun-fabric-${core_version}.jar")
+}
+
+tasks.register("fetchCore", Exec) {
+	def dest = file("${buildDir}/core/slimefun-fabric-${core_version}.jar")
+	onlyIf { !dest.exists() }
+	doFirst { dest.parentFile.mkdirs() }
+	commandLine "curl", "-sfL",
+		"https://github.com/Thpow/slimefun-fabric/releases/download/v${core_version}%2B26.3/slimefun-fabric-${core_version}.jar",
+		"-o", dest.absolutePath
+}
+compileJava.dependsOn "fetchCore"
+
+processResources {
+	inputs.property "version", version
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
